@@ -1,0 +1,460 @@
+/* Clean, high-contrast Kanban styles using requested palette */
+:root {
+    --bg: #fdf0d5;
+    --primary: #c1121f;
+    /* deep maroon */
+    --primary-rgb: 111, 29, 27;
+    --secondary: #780000;
+    /* warm tan */
+    --secondary-rgb: 187, 148, 87;
+    --deep: #432818;
+    /* dark brown */
+    --deep-rgb: 67, 40, 24;
+    --accent: #003049;
+    /* rust */
+    --accent-rgb: 153, 88, 42;
+    --card: #669bbc;
+    --card-2: #111113;
+    --text: #eef0f2;
+    --muted: #bfc3c6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+.app {
+    min-height: 100vh;
+}
+
+/* Header: centered title with controls aligned right */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 36px;
+}
+
+.app h1 {
+    position: static;
+    transform: none;
+    margin: 0;
+    color: var(--primary);
+    font-size: 28px;
+    letter-spacing: 0.6px;
+    font-weight: 700;
+}
+
+/* TEMPORARY visual indicator: vivid top accent bar and stronger input/border accents
+    Remove after you confirm the palette is applied */
+header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+  background: linear-gradient(90deg, rgba(var(--primary-rgb),1) 0%, rgba(var(--accent-rgb),1) 50%, rgba(var(--secondary-rgb),1) 100%);
+  box-shadow: 0 6px 30px rgba(var(--primary-rgb),0.12) inset;
+  border-bottom: 1px solid rgba(var(--primary-rgb),0.12);
+}
+
+/* stronger visible accents for form controls */
+.add-form input, .search { border-color: rgba(var(--secondary-rgb),0.18); box-shadow: 0 6px 24px rgba(var(--deep-rgb),0.06) inset }
+.add-form select { border-color: rgba(var(--accent-rgb),0.18) }
+
+.controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.add-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), transparent);
+    padding: 10px;
+    border-radius: 12px;
+    flex-wrap: wrap;
+}
+
+.add-form input,
+.search {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: transparent;
+    color: var(--text);
+}
+
+.add-form textarea {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: var(--bg);
+    color: #000;
+}
+
+.add-form select {
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.add-form button {
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--primary);
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(111, 29, 27, 0.20);
+}
+
+.add-form button:hover {
+    transform: translateY(-2px);
+}
+
+.add-form {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.add-form textarea {
+    min-width: 200px;
+    max-width: 320px;
+}
+
+.board {
+    display: flex;
+    gap: 22px;
+    padding: 28px;
+}
+
+.column {
+    flex: 1;
+    background: linear-gradient(180, var(--card), var(--card-2));
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    min-height: 360px;
+}
+
+.column h2 {
+    margin: 0 0 14px 0;
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 700;
+    opacity: 0.95;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 260px;
+}
+
+/* Card visuals */
+.card {
+    background: linear-gradient(180, rgba(255, 255, 255, 0.02), transparent);
+    padding: 14px;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    transition: transform .14s ease, box-shadow .14s ease, border-left .12s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.75);
+    border-left: 6px solid var(--primary);
+}
+
+.card .text {
+    margin: 0 0 8px 0;
+    color: #111;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.card .task-description {
+    margin-top: 6px;
+    color: #222;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.activity {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.activity-title {
+    margin-bottom: 8px;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.activity ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.activity li {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: baseline;
+}
+
+.activity li span {
+    color: rgba(0, 0, 0, 0.65);
+    font-size: 11px;
+}
+
+.activity li strong {
+    color: #111;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.card .meta {
+    font-size: 12px;
+    color: #333;
+}
+
+.card .actions {
+    display: flex;
+    gap: 10px;
+    align-items: center
+}
+
+.card button {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+.card .del {
+    background: rgba(var(--primary-rgb), 0.12);
+    border-color: rgba(var(--primary-rgb), 0.25);
+    color: #fff;
+    transition: background .14s ease, color .14s ease, border-color .14s ease;
+}
+
+.card .del:hover {
+    background: rgba(var(--primary-rgb), 0.22);
+    border-color: #c1121f;
+    color: #c1121f;
+}
+
+/* Left priority accent when not hovered */
+.card.high {
+    border-left: 6px solid rgba(var(--primary-rgb), 0.18);
+}
+
+.card.medium {
+    border-left: 6px solid rgba(var(--accent-rgb), 0.14);
+}
+
+.card.low {
+    border-left: 6px solid rgba(var(--secondary-rgb), 0.12);
+}
+
+.empty {
+    color: rgba(255, 255, 255, 0.12);
+    padding: 8px
+}
+
+.action-label {
+    color: #111;
+}
+
+.editor input,
+.editor select,
+.editor textarea {
+    padding: 10px;
+    margin-bottom: 8px;
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: transparent;
+    color: #111;
+}
+
+.editor textarea {
+    resize: vertical;
+}
+
+.editor-actions {
+    display: flex;
+    gap: 10px
+}
+
+.drag-handle {
+    cursor: grab;
+    padding: 8px 10px;
+    margin-right: 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--muted);
+    align-self: center
+}
+
+.priority-pill {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: #fff
+}
+
+.priority-high {
+    background: var(--primary)
+}
+
+.priority-medium {
+    background: var(--accent);
+    color: #111
+}
+
+.priority-low {
+    background: var(--secondary);
+    color: #111
+}
+
+.column.drag-over {
+    outline: 3px dashed rgba(var(--primary-rgb), 0.12);
+    box-shadow: 0 8px 24px rgba(var(--primary-rgb), 0.04) inset
+}
+
+/* small responsive tweaks */
+@media (max-width: 900px) {
+    .board {
+        flex-direction: column;
+        padding: 16px
+    }
+
+    .add-form input {
+        min-width: 160px
+    }
+
+    .app h1 {
+        position: static;
+        transform: none;
+        text-align: center;
+        margin-bottom: 10px
+    }
+
+    header {
+        padding: 16px
+    }
+}
+
+/* Visibility & border overrides: make boxes and priority select clearly visible */
+.visible-overrides {
+}
+
+/* Add clear black borders to main UI containers and controls */
+.column {
+    border: 2px solid #000 !important;
+}
+
+.card {
+    border: 1px solid #000 !important;
+}
+
+.add-form input,
+.search,
+.editor input,
+.editor select {
+    border: 1px solid #000 !important;
+    background: rgba(255,255,255,0.95) !important;
+    color: #111 !important;
+}
+
+.add-form select {
+    border: 1px solid #000 !important;
+    background: rgba(255,255,255,0.98) !important;
+    color: #111 !important;
+}
+
+.card button,
+.add-form button {
+    border: 1px solid #000 !important;
+}
+
+.priority-pill {
+    border: 1px solid #000 !important;
+}
+
+/* palette legend for debug/visual confirmation */
+/* palette legend removed - colors are applied across the UI via CSS variables */
+/* Card text & priority visibility overrides */
+.card,
+.card .text,
+.card .meta,
+.card .actions,
+.card .actions button,
+.card .drag-handle {
+    color: #111 !important; /* dark text for readability on light card background */
+}
+
+.card .meta {
+    color: #444 !important;
+    font-weight: 600;
+}
+
+.card .actions button {
+    color: #111 !important;
+    background: rgba(255,255,255,0.92) !important;
+}
+
+/* Ensure select controls show dark text and light background */
+.add-form select,
+.editor select,
+.card select,
+.search {
+    color: #111 !important;
+    background: rgba(255,255,255,0.98) !important;
+    border: 1px solid #000 !important;
+}
+
+/* Make priority pills contrast properly */
+.priority-medium,
+.priority-low {
+    color: #fff !important;
+}
+
+/* Small tweak: ensure drag handle is visible */
+.drag-handle { color: #444 !important }
